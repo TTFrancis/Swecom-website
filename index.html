@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-lang="fr" data-alt="index-en.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,7 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=5">
+<link rel="stylesheet" href="assets/styles.css?v=6">
+<script src="assets/lang.js?v=1"></script>
 </head>
 <body data-page="home">
 <div id="site-header"></div>
@@ -21,7 +22,7 @@
   <section class="hero">
     <div class="container hero__inner">
       <div>
-        <span class="hero__badge"><b>Nouveau</b> SWEHome jusqu'à 16 Mbps en fibre</span>
+        <span class="hero__badge"><b>Nouveau</b> SWEHome jusqu'à 60 Mbps en fibre</span>
         <h1>La fibre optique<br>qui ne vous fait<br><span class="accent">jamais attendre.</span></h1>
         <p>Internet illimité, TV numérique et vidéo à la demande sur un réseau 100 % fibre que SWECOM gère de bout en bout. Pour votre maison comme pour votre entreprise.</p>
         <div class="btn-row">
@@ -47,7 +48,7 @@
         <div class="float-card float-card--plan">
           <span class="tag">Offre du moment</span>
           <b>25 000 <small>FCFA/mois</small></b>
-          <small>SWEHome Basic · 6 Mbps · illimité</small>
+          <small>SWEHome Basic · 20 Mbps · illimité</small>
         </div>
       </div>
     </div>
@@ -84,7 +85,7 @@
         <article class="card service-card reveal">
           <div class="icon-box icon-box--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg></div>
           <h3>TV numérique</h3>
-          <p>Plus de 400 chaînes en français, anglais, chinois, arabe et libanais, dont 50 en HD. Bouquets de 2 000 à 13 500 FCFA par mois.</p>
+          <p>Plus de 400 chaînes en français, anglais, chinois, arabe et libanais, dont 50 en HD. Bouquets de 2 000 à 7 500 FCFA par mois.</p>
           <a class="link-arrow go" href="tv.html">Voir les bouquets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </article>
         <article class="card service-card reveal">
@@ -156,16 +157,28 @@
       </div>
 
       <div data-panel="offers" data-tab-panel="home">
-        <div class="grid grid-4">
+        <div class="grid grid-5">
+          <article class="plan reveal">
+            <div class="plan__cat">SWEHome</div>
+            <div class="plan__name">Fun</div>
+            <div class="plan__price"><b>15 000</b><span>FCFA / mois</span></div>
+            <span class="plan__speed">Jusqu'à 04 Mbps</span>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Upload : 265 kbps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
+            </ul>
+            <a class="btn btn--ghost btn--block" href="particulier.html#souscrire">Souscrire</a>
+          </article>
           <article class="plan reveal">
             <div class="plan__cat">SWEHome</div>
             <div class="plan__name">Basic</div>
             <div class="plan__price"><b>25 000</b><span>FCFA / mois</span></div>
-            <span class="plan__speed">Jusqu'à 6 Mbps</span>
+            <span class="plan__speed">Jusqu'à 20 Mbps</span>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Wi-Fi inclus</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Upload : 312 kbps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
             </ul>
             <a class="btn btn--ghost btn--block" href="particulier.html#souscrire">Souscrire</a>
           </article>
@@ -173,11 +186,11 @@
             <div class="plan__cat">SWEHome</div>
             <div class="plan__name">Pro</div>
             <div class="plan__price"><b>40 000</b><span>FCFA / mois</span></div>
-            <span class="plan__speed">Jusqu'à 8 Mbps</span>
+            <span class="plan__speed">Jusqu'à 30 Mbps</span>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Streaming et jeux</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Upload : 512 kbps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
             </ul>
             <a class="btn btn--ghost btn--block" href="particulier.html#souscrire">Souscrire</a>
           </article>
@@ -186,11 +199,11 @@
             <div class="plan__cat">SWEHome</div>
             <div class="plan__name">Magic</div>
             <div class="plan__price"><b>50 000</b><span>FCFA / mois</span></div>
-            <span class="plan__speed">Jusqu'à 12 Mbps</span>
+            <span class="plan__speed">Jusqu'à 40 Mbps</span>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Plusieurs écrans</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Upload : 768 kbps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Plusieurs écrans</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
             </ul>
             <a class="btn btn--primary btn--block" href="particulier.html#souscrire">Souscrire</a>
           </article>
@@ -198,16 +211,16 @@
             <div class="plan__cat">SWEHome</div>
             <div class="plan__name">Magic+</div>
             <div class="plan__price"><b>60 000</b><span>FCFA / mois</span></div>
-            <span class="plan__speed">Jusqu'à 16 Mbps</span>
+            <span class="plan__speed">Jusqu'à 60 Mbps</span>
             <ul>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Transfert illimité</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Maison connectée</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Upload : 1024 kbps</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Maison connectée</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Assistance 24/7</li>
             </ul>
             <a class="btn btn--ghost btn--block" href="particulier.html#souscrire">Souscrire</a>
           </article>
         </div>
-        <p class="plan__note">Frais d'installation : 100 000 FCFA à moins de 300 m du dernier point installé, modem inclus.</p>
+        <p class="plan__note">Modem + installation à partir de 70 000 FCFA (sous réserve d'une évaluation technique).</p>
       </div>
 
       <div data-panel="offers" data-tab-panel="biz" hidden>
@@ -219,7 +232,7 @@
             <span class="plan__speed">2 Mbps / 1 Mbps</span>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Garanti 512 Kbps</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>TV numérique Confort</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>TV numérique incluse</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Support 24/7</li>
             </ul>
             <a class="btn btn--ghost btn--block" href="entreprise.html#souscrire">Demander</a>
@@ -232,7 +245,7 @@
             <span class="plan__speed">4 Mbps / 1 Mbps</span>
             <ul>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Garanti 1,5 Mbps</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>TV numérique Confort</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>TV numérique incluse</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m4 12 5 5L20 6"/></svg>Support 24/7</li>
             </ul>
             <a class="btn btn--primary btn--block" href="entreprise.html#souscrire">Demander</a>
@@ -370,6 +383,6 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/site.js?v=3" defer></script>
+<script src="assets/site.js?v=6" defer></script>
 </body>
 </html>

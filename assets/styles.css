@@ -160,6 +160,13 @@ button { font: inherit; }
 }
 .nav__link svg { width: 12px; height: 12px; opacity: .55; }
 .nav__actions { display: flex; align-items: center; gap: .6rem; }
+.lang-switch {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 38px; padding: 0 .75rem; border-radius: 10px; border: 1px solid var(--line);
+  background: #fff; color: #24384f; font-weight: 700; font-size: .78rem; letter-spacing: .05em;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.lang-switch:hover { color: var(--blue-600); border-color: #b9d9ee; background: var(--blue-050); }
 
 .has-menu { position: relative; }
 .submenu {
@@ -313,8 +320,10 @@ body.no-scroll { overflow: hidden; }
 .grid-2 { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(3, 1fr); }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1180px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 1080px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 960px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) { .grid-3, .grid-4, .grid-5 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
 .card {
@@ -575,6 +584,8 @@ table.pricing td strong { color: var(--navy-900); }
 /* ---------- Mobile polish ---------- */
 @media (max-width: 640px) {
   /* 16px keeps iOS Safari from zooming the page when a field gets focus */
+  .lang-switch { height: 44px; padding: 0 .9rem; }
+  .grid-5 { grid-template-columns: 1fr; }
   .field input, .field select, .field textarea { font-size: 1rem; }
 
   /* Tap targets of at least 44px */
