@@ -112,13 +112,34 @@
     chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
   };
 
-  var logo = '<img class="brand__logo" src="assets/img/logo-swecom.png" alt="SWECOM — Always" width="240" height="78">';
+  var logoColor = '<img class="brand__logo" src="assets/img/logo-swecom.png?v=2" alt="SWECOM — Always" width="240" height="96">';
+  var logoColorAlt = '<img class="brand__logo brand__logo--color" src="assets/img/logo-swecom.png?v=2" alt="" width="240" height="96">';
+  var logoWhite = '<img class="brand__logo brand__logo--white" src="assets/img/logo-swecom-white.png" alt="SWECOM — Always" width="240" height="96">';
+
+  /* SVG filter for the subtle glass refraction (used by CSS backdrop-filter) */
+  if (!document.getElementById("glass-refract")) {
+    var glassSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    glassSvg.setAttribute("width", "0");
+    glassSvg.setAttribute("height", "0");
+    glassSvg.setAttribute("aria-hidden", "true");
+    glassSvg.setAttribute("focusable", "false");
+    glassSvg.style.position = "absolute";
+    glassSvg.style.overflow = "hidden";
+    glassSvg.innerHTML = '<defs><filter id="glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.009 0.015" numOctaves="1" seed="11" result="noise"/>' +
+      '<feGaussianBlur in="noise" stdDeviation="1.6" result="soft"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="soft" scale="12" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter></defs>';
+    document.body.appendChild(glassSvg);
+  }
 
   function wa(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
-  function brand(cls) {
+  /* Header and mobile menu: white logo at the top, colour logo on the glass pill.
+     Footer: colour logo only. */
+  function brand(cls, white) {
     return '<a href="' + P("index") + '" class="brand ' + (cls || '') + '" aria-label="' + T.brand + '">' +
-      logo + '</a>';
+      (white ? logoWhite + logoColorAlt : logoColor) + '</a>';
   }
 
   var langLinkAttrs = 'href="' + altHref + '" data-set-lang="' + (isEN ? "fr" : "en") + '" lang="' + (isEN ? "fr" : "en") + '"';
@@ -147,7 +168,7 @@
       '</div>' +
     '</div></div>' +
     '<header class="site-header" id="siteHeader"><div class="container">' +
-      '<nav class="nav" aria-label="' + T.mainNav + '">' + brand() +
+      '<nav class="nav" aria-label="' + T.mainNav + '">' + brand('', true) +
         '<div class="nav__links">' +
           navItems.map(function (n) {
             var active = (page === n.id) || (n.id === "internet" && (page === "particulier" || page === "entreprise"));
@@ -165,13 +186,13 @@
           '<a class="lang-switch" ' + langLinkAttrs + ' aria-label="' + T.langLabel + '">' + T.langShort + '</a>' +
           '<a class="btn btn--ghost btn--sm" href="' + P("contact") + '">' + T.contact + '</a>' +
           '<a class="btn btn--primary btn--sm" href="' + wa(T.waCallback) + '" target="_blank" rel="noopener">' + T.callback + '</a>' +
-          '<button class="burger" id="burger" aria-label="' + T.openMenu + '" aria-expanded="false"><span></span></button>' +
+          '<button class="burger" id="burger" type="button" aria-label="' + T.openMenu + '" aria-expanded="false" aria-controls="mobileNav"><span></span></button>' +
         '</div>' +
       '</nav></div></header>' +
     '<div class="scrim" id="scrim"></div>' +
     '<aside class="mobile-nav" id="mobileNav" aria-label="' + T.mobileNav + '">' +
-      '<div class="mobile-nav__head">' + brand() +
-        '<button class="burger" id="closeNav" aria-label="' + T.closeMenu + '" style="display:flex;margin:0"><span></span></button></div>' +
+      '<div class="mobile-nav__head">' + brand('', true) +
+        '<button class="burger burger--close" id="closeNav" type="button" aria-label="' + T.closeMenu + '" style="display:flex;margin:0"><span></span></button></div>' +
       navItems.map(function (n) {
         if (n.sub) {
           return n.sub.map(function (s) { return '<a class="sub" href="' + s.href + '">' + s.label + '</a>'; }).join("");
@@ -238,7 +259,7 @@
   /* ---------- Sticky header ---------- */
   var siteHeader = document.getElementById("siteHeader");
   function onScroll() {
-    if (siteHeader) siteHeader.classList.toggle("is-stuck", window.scrollY > 8);
+    if (siteHeader) siteHeader.classList.toggle("is-stuck", window.scrollY > 16);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -251,14 +272,64 @@
   function setNav(open) {
     if (!mobileNav) return;
     mobileNav.classList.toggle("is-open", open);
+    mobileNav.setAttribute("aria-hidden", String(!open));
     if (scrim) scrim.classList.toggle("is-open", open);
     document.body.classList.toggle("no-scroll", open);
-    if (burger) burger.setAttribute("aria-expanded", String(open));
+    if (burger) {
+      burger.setAttribute("aria-expanded", String(open));
+      if (open) burger.setAttribute("aria-label", T.closeMenu);
+      else burger.setAttribute("aria-label", T.openMenu);
+    }
+    if (open && closeNav) closeNav.focus();
+    if (!open && burger && mobileNav.contains(document.activeElement)) burger.focus();
   }
+  if (mobileNav) mobileNav.setAttribute("aria-hidden", "true");
   if (burger) burger.addEventListener("click", function () { setNav(true); });
   if (closeNav) closeNav.addEventListener("click", function () { setNav(false); });
   if (scrim) scrim.addEventListener("click", function () { setNav(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setNav(false); });
+
+  /* ---------- Floating WhatsApp: stay clear of content ---------- */
+  var waBtn = document.querySelector(".wa-float");
+  if (waBtn) {
+    var waContent = "a, button, input, select, textarea, img, h1, h2, h3, h4, p, li, table, .card, .float-card, .plan, .btn, .quote, .agency, .form-card";
+    var waTucked = false;
+    var waQueued = false;
+    var checkWA = function () {
+      waQueued = false;
+      var r = waBtn.getBoundingClientRect();
+      if (!r.width) return;
+      var pts = [
+        [r.left + r.width / 2, r.top + r.height / 2],
+        [r.left + 8, r.top + 8], [r.right - 8, r.top + 8],
+        [r.left + 8, r.bottom - 8], [r.right - 8, r.bottom - 8]
+      ];
+      var hit = false;
+      for (var i = 0; i < pts.length && !hit; i++) {
+        var els = document.elementsFromPoint(pts[i][0], pts[i][1]);
+        for (var j = 0; j < els.length; j++) {
+          var el = els[j];
+          if (el.closest && el.closest(".wa-float")) continue;
+          if (el.closest && el.closest(waContent)) hit = true;
+          break;
+        }
+      }
+      if (hit !== waTucked) {
+        waTucked = hit;
+        waBtn.classList.toggle("is-tucked", hit);
+        waBtn.setAttribute("aria-hidden", String(hit));
+      }
+    };
+    var queueWA = function () {
+      if (waQueued) return;
+      waQueued = true;
+      window.requestAnimationFrame(checkWA);
+    };
+    window.addEventListener("scroll", queueWA, { passive: true });
+    window.addEventListener("resize", queueWA);
+    window.setTimeout(checkWA, 300);
+    checkWA();
+  }
 
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -273,14 +344,31 @@
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- Tabs ---------- */
+  /* ---------- Tabs (click + keyboard arrows) ---------- */
   document.querySelectorAll("[data-tabs]").forEach(function (group) {
-    var buttons = group.querySelectorAll("[data-tab]");
+    var buttons = Array.prototype.slice.call(group.querySelectorAll("[data-tab]"));
     var panels = document.querySelectorAll('[data-panel="' + group.dataset.tabs + '"]');
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        buttons.forEach(function (b) { b.classList.toggle("is-active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
-        panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== btn.dataset.tab; });
+    function select(btn) {
+      buttons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== btn.dataset.tab; });
+    }
+    buttons.forEach(function (btn, i) {
+      btn.setAttribute("type", "button");
+      btn.setAttribute("aria-selected", String(btn.classList.contains("is-active")));
+      btn.setAttribute("tabindex", btn.classList.contains("is-active") ? "0" : "-1");
+      btn.addEventListener("click", function () { select(btn); });
+      btn.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = buttons[(i + 1) % buttons.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = buttons[(i - 1 + buttons.length) % buttons.length];
+        else if (e.key === "Home") next = buttons[0];
+        else if (e.key === "End") next = buttons[buttons.length - 1];
+        if (next) { e.preventDefault(); select(next); next.focus(); }
       });
     });
   });

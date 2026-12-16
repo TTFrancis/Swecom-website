@@ -11,10 +11,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=6">
+<link rel="stylesheet" href="assets/styles.css?v=14">
 <script src="assets/lang.js?v=1"></script>
 </head>
-<body data-page="home">
+<body data-hero="dark" data-page="home">
 <div id="site-header"></div>
 
 <main>
@@ -39,7 +39,7 @@
       </div>
       <div class="hero__visual">
         <div class="hero__photo">
-          <img src="assets/img/home-family.jpg" alt="A family watching SWECOM digital TV in their living room" loading="eager">
+          <img decoding="async" width="1280" height="691" src="assets/img/home-family.jpg" alt="A family watching SWECOM digital TV in their living room" loading="eager" fetchpriority="high">
         </div>
         <div class="float-card float-card--speed">
           <span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
@@ -53,19 +53,6 @@
       </div>
     </div>
   </section>
-
-  <!-- TRUST -->
-  <div class="trust">
-    <div class="container trust__inner">
-      <span class="trust__label">Our fibre network</span>
-      <div class="chips">
-        <span class="chip">Douala</span><span class="chip">Yaoundé</span><span class="chip">Kribi</span>
-        <span class="chip">Limbe</span><span class="chip">Buea</span><span class="chip">Kumba</span>
-        <span class="chip">Bafoussam</span><span class="chip">Tiko</span><span class="chip">Mutengene</span>
-      </div>
-      <span class="chip" style="background:#eefaf3;border-color:#c8ecd9;color:#147a4a">Coverage expanding</span>
-    </div>
-  </div>
 
   <!-- SERVICES -->
   <section class="section">
@@ -83,16 +70,10 @@
           <a class="link-arrow go" href="particulier-en.html">See the offers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </article>
         <article class="card service-card reveal">
-          <div class="icon-box icon-box--navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg></div>
-          <h3>Digital TV</h3>
-          <p>More than 400 channels in French, English, Chinese, Arabic and Lebanese, including 50 in HD. Packages from 2 000 to 7 500 FCFA a month.</p>
+          <div class="icon-box icon-box--orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="m8 3 4 4 4-4"/></svg></div>
+          <h3>Digital TV &amp; VOD</h3>
+          <p>More than 400 channels in French, English, Chinese, Arabic and Lebanese, including 50 in HD, and more than 4 000 films and series on VOD. Packages from 2 000 to 7 500 FCFA a month.</p>
           <a class="link-arrow go" href="tv-en.html">See the packages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-        </article>
-        <article class="card service-card reveal">
-          <div class="icon-box icon-box--orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></svg></div>
-          <h3>Video on demand</h3>
-          <p>More than 4 000 films and series on VOD: adventure, thriller, animation, comedy and blockbusters, in your living room.</p>
-          <a class="link-arrow go" href="tv-en.html#vod">Discover VOD <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </article>
         <article class="card service-card reveal">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5 14.5 9.5"/><path d="M7 17a4 4 0 0 1 0-6l2-2a4 4 0 0 1 6 0"/><path d="M17 7a4 4 0 0 1 0 6l-2 2a4 4 0 0 1-6 0"/></svg></div>
@@ -106,7 +87,7 @@
           <p>SWESat broadcasts your TV or radio channel to Africa, the Middle East, Europe and Asia, on the AMOS fleet.</p>
           <a class="link-arrow go" href="satellite-en.html">See SWESat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         </article>
-        <article class="card service-card reveal" style="background:linear-gradient(150deg,#071a30,#0d3355);border-color:transparent;color:#fff">
+        <article class="card service-card service-card--wide reveal" style="background:linear-gradient(150deg,#071a30,#0d3355);border-color:transparent;color:#fff">
           <div class="icon-box" style="background:rgba(255,255,255,.1);color:#7fd8f7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
           <h3 style="color:#fff">Have a project? Let's talk.</h3>
           <p style="color:rgba(255,255,255,.7)">Our team answers in less than an hour, Monday to Saturday. Free quote for businesses.</p>
@@ -120,7 +101,7 @@
   <section class="section section--paper">
     <div class="container split">
       <div class="split__media reveal">
-        <img src="assets/img/business-office.jpg" alt="Team in a company connected to the SWECOM fibre network" loading="lazy">
+        <img decoding="async" width="1280" height="691" src="assets/img/business-office.jpg" alt="Team in a company connected to the SWECOM fibre network" loading="lazy">
       </div>
       <div class="reveal">
         <span class="eyebrow">Why SWECOM</span>
@@ -272,7 +253,7 @@
   <section class="section section--dark">
     <div class="container split split--media-right">
       <div class="split__media reveal">
-        <img src="assets/img/tv-cinema.jpg" alt="Cinema at home with SWECOM video on demand" loading="lazy">
+        <img decoding="async" width="1280" height="691" src="assets/img/tv-cinema.jpg" alt="Cinema at home with SWECOM video on demand" loading="lazy">
       </div>
       <div class="reveal">
         <span class="eyebrow">Digital TV & VOD</span>
@@ -314,6 +295,7 @@
             <span class="chip">Limbe</span><span class="chip">Buea</span><span class="chip">Kumba</span>
             <span class="chip">Bafoussam</span><span class="chip">Tiko</span><span class="chip">Mutengene</span>
             <span class="chip">Bamenda</span>
+            <span class="chip chip--ok">Coverage expanding</span>
           </div>
           <div class="btn-row">
             <a class="btn btn--primary" href="contact-en.html#agences">Find the nearest agency</a>
@@ -383,6 +365,6 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/site.js?v=6" defer></script>
+<script src="assets/site.js?v=12" defer></script>
 </body>
 </html>
